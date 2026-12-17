@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+publish/
+*.user
+*.suo
+.vs/
+dumps/
+*.bin
+!docs/**/*.bin

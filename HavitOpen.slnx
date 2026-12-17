@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HavitMs967.Core/HavitMs967.Core.csproj" />
+    <Project Path="src/HavitOpen/HavitOpen.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HavitMs967.SelfTest/HavitMs967.SelfTest.csproj" />
+  </Folder>
+</Solution>

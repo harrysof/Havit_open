@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>HavitMs967.Core</AssemblyName>
+    <RootNamespace>HavitMs967</RootNamespace>
+    <Version>2.0.0</Version>
+    <Description>HID protocol, configuration parser, diagnostics and guarded recovery for the Havit MS967 (SunplusIT 6662) gaming mouse.</Description>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+</Project>

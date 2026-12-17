@@ -1,0 +1,245 @@
+<UserControl x:Class="HavitOpen.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:HavitOpen.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+             d:DesignWidth="940">
+    <StackPanel>
+        <Grid Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="Mouse settings" Style="{StaticResource PageTitle}"/>
+                <TextBlock Text="The settings saved inside your mouse, translated into plain language."
+                           Style="{StaticResource PageSubtitle}" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Settings content -->
+        <StackPanel Visibility="{Binding HasConfig, Converter={StaticResource BoolToVis}}">
+            <!-- Damaged config note -->
+            <Border Background="#FFFBF4" BorderBrush="#F5DFC0" BorderThickness="1" CornerRadius="14"
+                    Padding="14,12" Margin="0,0,0,16"
+                    Visibility="{Binding ShowSettingsIssueNote, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource WarningBgBrush}" VerticalAlignment="Top">
+                        <TextBlock Text="!" Foreground="{StaticResource WarningInkBrush}" FontWeight="Bold"
+                                   FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="11,0,0,0">
+                        <TextBlock Text="Read with care" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource WarningInkBrush}"/>
+                        <TextBlock Text="{Binding SettingsIssueNote}" FontSize="12.5" Foreground="{StaticResource WarningInkBrush}"
+                                   TextWrapping="Wrap" LineHeight="18" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Top row: performance + lighting -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Card}" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Performance" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="How the mouse reports movement and clicks." Style="{StaticResource PageSubtitle}"
+                                   FontSize="13" Margin="0,3,0,12"/>
+
+                        <UniformGrid Columns="2">
+                            <Border Background="{StaticResource SurfaceMutedBrush}" CornerRadius="12" Padding="14,10" Margin="0,0,10,8">
+                                <StackPanel>
+                                    <TextBlock Text="Polling rate" Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock Text="{Binding SettingsPollingRate}" FontFamily="{StaticResource DisplayFont}"
+                                               FontSize="19" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource SurfaceMutedBrush}" CornerRadius="12" Padding="14,10" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock Text="Active DPI" Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock Text="{Binding SettingsActiveDpi}" FontFamily="{StaticResource DisplayFont}"
+                                               FontSize="19" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource SurfaceMutedBrush}" CornerRadius="12" Padding="14,12" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <TextBlock Text="DPI stages" Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock Text="{Binding SettingsDpiStagesSummary}" FontFamily="{StaticResource DisplayFont}"
+                                               FontSize="19" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource SurfaceMutedBrush}" CornerRadius="12" Padding="14,12" Margin="0">
+                                <StackPanel>
+                                    <TextBlock Text="Sensor rotation" Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock Text="{Binding SettingsRotation}" FontFamily="{StaticResource DisplayFont}"
+                                               FontSize="19" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Border Background="{StaticResource SurfaceMutedBrush}" CornerRadius="12" Padding="14,10" Margin="0,8,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Saved device name" Style="{StaticResource MetricLabel}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding SettingsProductName}" FontSize="13.5" FontWeight="SemiBold"
+                                           Foreground="{StaticResource InkBrush}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20" Margin="18,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Lighting" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="The saved lighting effect, speed and color palette." Style="{StaticResource PageSubtitle}"
+                                   FontSize="13" Margin="0,3,0,12"/>
+
+                        <UniformGrid Columns="2">
+                            <Border Background="{StaticResource SurfaceMutedBrush}" CornerRadius="12" Padding="14,10" Margin="0,0,10,8">
+                                <StackPanel>
+                                    <TextBlock Text="Lighting mode" Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock Text="{Binding SettingsLightingMode}" FontFamily="{StaticResource DisplayFont}"
+                                               FontSize="19" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" Margin="0,3,0,0"
+                                               TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource SurfaceMutedBrush}" CornerRadius="12" Padding="14,10" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock Text="Lighting speed" Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock Text="{Binding SettingsLightingSpeed}" FontFamily="{StaticResource DisplayFont}"
+                                               FontSize="19" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Grid Margin="0,2,0,8">
+                            <TextBlock Text="Saved color palette" Style="{StaticResource MetricLabel}"/>
+                            <TextBlock Text="{Binding PaletteCaption}" FontSize="12" Foreground="{StaticResource InkFaintBrush}"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding PaletteColors}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Width="52" Margin="0,0,4,8" ToolTip="{Binding Hex}">
+                                        <Border Width="30" Height="30" CornerRadius="15" Background="{Binding Swatch}"
+                                                BorderBrush="{Binding Ring}" BorderThickness="1" HorizontalAlignment="Left"/>
+                                        <TextBlock Text="{Binding Hex}" FontFamily="{StaticResource MonoFont}" FontSize="9.5"
+                                                   Foreground="{StaticResource InkSoftBrush}" Margin="0,5,0,0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Bottom row: DPI stages + buttons & extras -->
+            <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.15*"/>
+                    <ColumnDefinition Width="0.85*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Card}" Padding="20,18,20,14">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <TextBlock Text="DPI stages" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock Text="Active stage is highlighted" FontSize="12" Foreground="{StaticResource InkFaintBrush}"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding DpiStages}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding Background}" BorderBrush="{Binding BorderBrush}"
+                                            BorderThickness="1" CornerRadius="12" Padding="13,10" Margin="0,0,8,8" MinWidth="104">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="10" Height="10" CornerRadius="5" Background="{Binding DotBrush}"
+                                                        BorderBrush="{Binding DotRingBrush}" BorderThickness="1.5" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{Binding Caption}" Foreground="{Binding CaptionBrush}"
+                                                           FontSize="11.5" FontWeight="SemiBold" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                <TextBlock Text="{Binding DpiText}" Foreground="{Binding ValueBrush}"
+                                                           FontFamily="{StaticResource DisplayFont}" FontSize="19" FontWeight="SemiBold"/>
+                                                <TextBlock Text="DPI" Foreground="{Binding CaptionBrush}" FontSize="11.5"
+                                                           FontWeight="SemiBold" VerticalAlignment="Bottom" Margin="4,0,0,3"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="Each stage can have its own color. The colored dot shows the saved color for that stage."
+                                   FontSize="12" Foreground="{StaticResource InkFaintBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20,18,20,16" Margin="14,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Buttons &amp; extras" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="Rapid-fire behavior and saved extras." Style="{StaticResource PageSubtitle}"
+                                   FontSize="13" Margin="0,3,0,10"/>
+
+                        <TextBlock Text="Rapid-fire keys" Style="{StaticResource MetricLabel}" Margin="0,0,0,6"/>
+                        <ItemsControl ItemsSource="{Binding FireKeys}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{StaticResource SurfaceMutedBrush}" CornerRadius="10" Padding="12,7" Margin="0,0,0,5">
+                                        <Grid>
+                                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/>
+                                            <TextBlock Text="{Binding Detail}" FontSize="12.5" Foreground="{StaticResource InkSoftBrush}" HorizontalAlignment="Right"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Border Background="{StaticResource SurfaceMutedBrush}" CornerRadius="10" Padding="12,9" Margin="0,6,0,6">
+                            <Grid>
+                                <TextBlock Text="Macros" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/>
+                                <TextBlock Text="{Binding MacrosText}" FontSize="12.5" Foreground="{StaticResource InkSoftBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Border>
+                        <Border Background="{StaticResource SurfaceMutedBrush}" CornerRadius="10" Padding="12,9">
+                            <Grid>
+                                <TextBlock Text="Firmware patch" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/>
+                                <TextBlock Text="{Binding PatchText}" FontSize="12.5" Foreground="{StaticResource InkSoftBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+
+        <!-- Empty state -->
+        <Border Style="{StaticResource Card}" Padding="36"
+                Visibility="{Binding HasConfig, Converter={StaticResource InverseBoolToVis}}">
+            <StackPanel HorizontalAlignment="Center" MaxWidth="430">
+                <Border Width="56" Height="56" CornerRadius="28" Background="{StaticResource PrimarySoftBrush}" HorizontalAlignment="Center">
+                    <Path Data="{StaticResource IconSliders}" Width="25" Height="25" Stroke="{StaticResource PrimaryBrush}"
+                          StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Fill="Transparent" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="No settings to show yet" Style="{StaticResource SectionTitle}" FontSize="19"
+                           HorizontalAlignment="Center" Margin="0,16,0,0"/>
+                <TextBlock Text="Scan your mouse to read its saved settings. If it isn't connected, plug it in with a USB cable and scan again."
+                           Style="{StaticResource PageSubtitle}" TextAlignment="Center" Margin="0,6,0,18"/>
+                <Button Style="{StaticResource PrimaryButton}" Content="Scan again" Click="Scan_Click"
+                        IsEnabled="{Binding CanInteract}" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
