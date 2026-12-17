@@ -32,6 +32,8 @@ Writing the complete vendor factory configuration back over HID and reloading it
 2. Double-click it. No installer and no .NET installation are required: the release EXE is self-contained for Windows 10/11 x64.
 3. The app scans your mouse on launch. Close the official MS967 app if it is open and holding the HID interface.
 
+> The EXE is not code-signed, so Windows SmartScreen may show “Windows protected your PC” the first time. Choose **More info → Run anyway**, or build the EXE yourself from the source below.
+
 The app is offline: no telemetry, no network calls, no admin rights.
 
 ### Where the factory template comes from
