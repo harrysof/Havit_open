@@ -74,6 +74,8 @@ Safety rules built into the flow:
 |---|---|
 | [<img src="docs/screenshots/settings.png" width="410" alt="Mouse settings page">](docs/screenshots/settings.png) | [<img src="docs/screenshots/help.png" width="410" alt="Help and details page">](docs/screenshots/help.png) |
 
+*Device and settings screenshots come from the Release app reading the live unit. The restore and help examples use the pre-repair configuration captured from that unit (shown through the Debug preview).*
+
 ## What the statuses mean
 
 | Status | Meaning | What to do |
